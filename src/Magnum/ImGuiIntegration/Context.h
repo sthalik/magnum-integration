@@ -488,7 +488,9 @@ class MAGNUM_IMGUIINTEGRATION_EXPORT Context {
          * Returns the underlying ImGui context and sets the internal context
          * pointer to @cpp nullptr @ce, making the instance equivalent to a
          * moved-out state. Calling APIs that interact with ImGui is not
-         * allowed on the instance anymore.
+         * allowed on the instance anymore. The destructor then destroys neither
+         * the ImGui context nor the OpenGL textures referenced from it, leaving
+         * both to the caller.
          */
         ImGuiContext* release();
 
