@@ -31,7 +31,7 @@
 # property that would have to be set on each target separately.
 set(CMAKE_FOLDER "Magnum/ImGuiIntegration")
 
-find_package(Magnum REQUIRED GL Shaders)
+find_package(Magnum REQUIRED GL)
 
 # To help Homebrew and other packages, ImGui sources can be cloned to
 # src/MagnumExternal/ImGui and we will use those without any extra effort
@@ -53,7 +53,8 @@ configure_file(${CMAKE_CURRENT_SOURCE_DIR}/configure.h.cmake
                ${CMAKE_CURRENT_BINARY_DIR}/configure.h)
 
 set(MagnumImGuiIntegration_SRCS
-    Context.cpp)
+    Context.cpp
+    Implementation/ImGuiShaderGL.cpp)
 
 set(MagnumImGuiIntegration_HEADERS
     Context.h
@@ -63,10 +64,14 @@ set(MagnumImGuiIntegration_HEADERS
 
     visibility.h)
 
+set(MagnumImGuiIntegration_IMPLEMENTATION_HEADERS
+    Implementation/ImGuiShaderGL.h)
+
 # ImGuiIntegration library
 add_library(MagnumImGuiIntegration ${SHARED_OR_STATIC}
     ${MagnumImGuiIntegration_SRCS}
-    ${MagnumImGuiIntegration_HEADERS})
+    ${MagnumImGuiIntegration_HEADERS}
+    ${MagnumImGuiIntegration_IMPLEMENTATION_HEADERS})
 target_include_directories(MagnumImGuiIntegration PUBLIC
     ${PROJECT_SOURCE_DIR}/src
     ${PROJECT_BINARY_DIR}/src)
@@ -79,7 +84,6 @@ endif()
 target_link_libraries(MagnumImGuiIntegration
     PUBLIC
         Magnum::GL
-        Magnum::Shaders
         ImGui::ImGui
     PRIVATE
         ImGui::Sources)
@@ -93,6 +97,7 @@ install(TARGETS MagnumImGuiIntegration
     LIBRARY DESTINATION ${MAGNUM_LIBRARY_INSTALL_DIR}
     ARCHIVE DESTINATION ${MAGNUM_LIBRARY_INSTALL_DIR})
 install(FILES ${MagnumImGuiIntegration_HEADERS} DESTINATION ${MAGNUM_INCLUDE_INSTALL_DIR}/ImGuiIntegration)
+install(FILES ${MagnumImGuiIntegration_IMPLEMENTATION_HEADERS} DESTINATION ${MAGNUM_INCLUDE_INSTALL_DIR}/ImGuiIntegration/Implementation)
 install(FILES ${CMAKE_CURRENT_BINARY_DIR}/configure.h DESTINATION ${MAGNUM_INCLUDE_INSTALL_DIR}/ImGuiIntegration)
 
 # Magnum Dear ImGui integration target alias for superprojects

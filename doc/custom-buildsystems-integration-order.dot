@@ -73,7 +73,6 @@ digraph "Magnum Integration dependency order" {
     MagnumDartIntegration -> MagnumSceneGraph
 
     MagnumImGuiIntegration -> MagnumGL
-    MagnumImGuiIntegration -> MagnumShaders
 
     MagnumEigenIntegration -> Magnum
     MagnumGlmIntegration -> Magnum

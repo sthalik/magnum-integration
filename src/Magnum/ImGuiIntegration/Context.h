@@ -42,9 +42,9 @@
 #include <Magnum/GL/Texture.h>
 #include <Magnum/GL/Buffer.h>
 #include <Magnum/GL/Mesh.h>
-#include <Magnum/Shaders/FlatGL.h>
 
 #include "Magnum/ImGuiIntegration/visibility.h"
+#include "Magnum/ImGuiIntegration/Implementation/ImGuiShaderGL.h"
 
 /* On non-deprecated builds we need to check IMGUI_HAS_TEXTURES to know whether
    to remove atlasTexture() */
@@ -764,7 +764,7 @@ class MAGNUM_IMGUIINTEGRATION_EXPORT Context {
         template<class Application, class> friend struct Implementation::ApplicationClipboard;
 
         ImGuiContext* _context;
-        Shaders::FlatGL2D _shader;
+        Implementation::ImGuiShaderGL _shader;
         GL::Buffer _vertexBuffer{GL::Buffer::TargetHint::Array};
         GL::Buffer _indexBuffer{GL::Buffer::TargetHint::ElementArray};
         Timeline _timeline;
